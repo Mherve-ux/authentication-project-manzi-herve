@@ -45,7 +45,7 @@ function validateProduct(req, res, next) {
     return res.status(400).json({ error: 'Invalid product quantity' });
   }
 
-  next(); // data is valid → move to POST handler
+  next(); 
  }
 
 
