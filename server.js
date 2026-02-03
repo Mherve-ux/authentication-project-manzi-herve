@@ -4,6 +4,7 @@ const mysql = require('mysql2');
 const bodyParser = require('body-parser');
 const userRouter=require('./user2');
 const authMiddleware = require('./middleware/authMiddleware');
+const authorize = require('./middleware/authorize');
 
 
 
