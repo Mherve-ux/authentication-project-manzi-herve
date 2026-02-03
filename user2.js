@@ -36,22 +36,34 @@ router.post("/register",async(req,res)=>{
 
     }
 })
-router.post("/login", (req, res) => {
+
+
+
+router.post("/login", async (req, res) => {
   const { username, password } = req.body;
 
-  db.query(
-    "SELECT * FROM users WHERE username = ?",
-    [username],
-    async (err, results) => {
-      if (results.length === 0)
-        return res.status(401).json({ message: "Invalid credentials" });
+  try {
+    const query = "SELECT * FROM back WHERE username = ?";
+
+    db.execute(query, [username], async (err, results) => {
+      if (err) {
+        console.error(err);
+        return res.status(500).json({ message: "Database error" });
+      }
+
+      if (results.length === 0) {
+        return res.status(401).json({ message: "Invalid username or password" });
+      }
 
       const user = results[0];
 
+      
       const match = await bcrypt.compare(password, user.password);
-      if (!match)
-        return res.status(401).json({ message: "Invalid credentials" });
+      if (!match) {
+        return res.status(401).json({ message: "Invalid username or password" });
+      }
 
+      
       const token = jwt.sign(
         {
           id: user.id,
@@ -62,36 +74,16 @@ router.post("/login", (req, res) => {
         { expiresIn: "1h" }
       );
 
-      res.json({ token });
-    }
-  );
+      res.status(200).json({
+        message: "Login successful",
+        token
+      });
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Login failed" });
+  }
 });
-
-function auth(req, res, next) {
-  const header = req.headers.authorization;
-  if (!header) return res.status(401).json({ message: "No token" });
-
-  const token = header.split(" ")[1];
-
-  jwt.verify(token, process.env.JWT_SECRET, (err, user) => {
-    if (err) return res.status(403).json({ message: "Invalid token" });
-    req.user = user;
-    next();
-  });
-}
-
-function allowRoles(...roles) {
-  return (req, res, next) => {
-    if (!roles.includes(req.user.role))
-      return res.status(403).json({ message: "Access denied" });
-    next();
-  };
-}
-
-router.get("/admin", auth, allowRoles("admin"), (req, res) => {
-  res.json({ message: "Welcome admin " });
-});
-
 
 router.get("/profile", authenticate, (req, res) => {
   res.json({
