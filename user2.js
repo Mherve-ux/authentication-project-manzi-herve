@@ -88,7 +88,7 @@ function allowRoles(...roles) {
   };
 }
 
-app.get("/admin", auth, allowRoles("admin"), (req, res) => {
+router.get("/admin", auth, allowRoles("admin"), (req, res) => {
   res.json({ message: "Welcome admin " });
 });
 
