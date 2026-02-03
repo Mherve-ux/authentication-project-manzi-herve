@@ -2,7 +2,8 @@
 const express = require ('express');
 const mysql = require('mysql2');
 const bodyParser = require('body-parser');
-const userRouter=require('./user2')
+const userRouter=require('./user2');
+const authMiddleware = require('./middleware/authMiddleware');
 
 
 
@@ -49,7 +50,7 @@ function validateProduct(req, res, next) {
  }
 
 
- app.post('/productssss',validateProduct, (req, res) => {
+ app.post('/productssss',validateProduct, authMiddleware, authorize('admin'),(req, res) => {
    const { name, quantity } = req.body;
    const sql = 'INSERT INTO productssss (name, quantity) VALUES (?, ?)';
    db.query(sql, [name, quantity], (err, result) => {
