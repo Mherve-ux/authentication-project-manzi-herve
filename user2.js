@@ -15,7 +15,7 @@ router.post("/register",async(req,res)=>{
 
     try{
         const hashed= await bcrypt.hash(password,10);
-        const query="INSERT INTO dba(username,password,role,department) VALUES(?,?,?,?)";
+        const query="INSERT INTO back(username,password,role,department) VALUES(?,?,?,?)";
         db.execute(query,[username,hashed,role,department],(err,results)=>{
             if(err) {
                 console.log(err);
@@ -43,7 +43,7 @@ router.post("/login", async (req, res) => {
   const { username, password } = req.body;
 
   try {
-    const query = "SELECT * FROM dba WHERE username = ?";
+    const query = "SELECT * FROM back WHERE username = ?";
 
     db.execute(query, [username], async (err, results) => {
       if (err) {
