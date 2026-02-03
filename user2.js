@@ -38,7 +38,7 @@ router.post("/register",async(req,res)=>{
 })
 
 
-// LOGIN
+
 router.post("/login", async (req, res) => {
   const { username, password } = req.body;
 
@@ -57,13 +57,13 @@ router.post("/login", async (req, res) => {
 
       const user = results[0];
 
-      // compare password
+      
       const match = await bcrypt.compare(password, user.password);
       if (!match) {
         return res.status(401).json({ message: "Invalid username or password" });
       }
 
-      // create JWT
+      
       const token = jwt.sign(
         {
           id: user.id,
