@@ -3,16 +3,16 @@ const mysql = require("mysql2");
 const connection = mysql.createConnection({
     host: "localhost",
     user: "root",
-    port: 3360, 
+    port: 3306, 
     password: "",
-    database: "userss"
+    database: "users"
 });
 
 connection.connect((err) => {
     if (err) {
         console.log("❌ Connection failed:", err.stack);
     } else {
-        console.log("✅ Connected to userss successfully");
+        console.log("✅ Connected to users successfully");
     }
 });
 

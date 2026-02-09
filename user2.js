@@ -1,3 +1,5 @@
+require('dotenv').config(); // add this at the very top
+
 const bcrypt=require("bcrypt");
 const jwt=require("jsonwebtoken");
 const db=require("./dbConnect");
@@ -15,7 +17,7 @@ router.post("/register",async(req,res)=>{
 
     try{
         const hashed= await bcrypt.hash(password,10);
-        const query="INSERT INTO back(username,password,role,department) VALUES(?,?,?,?)";
+        const query="INSERT INTO users(username,password,role,department) VALUES(?,?,?,?)";
         db.execute(query,[username,hashed,role,department],(err,results)=>{
             if(err) {
                 console.log(err);
@@ -43,7 +45,7 @@ router.post("/login", async (req, res) => {
   const { username, password } = req.body;
 
   try {
-    const query = "SELECT * FROM back WHERE username = ?";
+    const query = "SELECT * FROM users WHERE username = ?";
 
     db.execute(query, [username], async (err, results) => {
       if (err) {
